@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(18, 64px);
+  place-content: center;
+
+  > div {
+    display: grid;
+    grid-template-columns: repeat(14, 64px);
+    border: 1px solid black;
+  }
+}
+
+.box {
+  border: 1px solid black;
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+  text-align: center;
+  outline: none;
+}
+
+.dark {
+  background: #000;
+}
+
+/* Clues */
+
+.clue {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  &::after {
+    position: absolute;
+    font-size: 1rem;
+  }
+}
+
+/* Arrows */
+
+.arrow-bottom::after {
+  content: "▼";
+  left: 50%;
+  translate: -50%;
+  top: 60px;
+}
+
+.arrow-right::after {
+  content: "▶";
+  right: -13px;
+  top: 50%;
+  translate: 0px -50%;
+}
+
+/* Clues content */
+
+.clue {
+  background: rgb(168, 255, 170);
+}
+
+.row-1 .clue {
+  &::before {
+    content: "Couvre l'endormi";
+  }
+}
+
+.row-2 .clue {
+  &::before {
+    content: "L'apex du cul";
+  }
+}
+
+.row-4 .clue {
+  &::before {
+    content: "Pend";
+  }
+}
+
+.row-6 div:first-of-type {
+  &::before {
+    content: "Estuaire à mictions";
+  }
+}
+
+.row-6 div:last-of-type {
+  &::before {
+    content: "Fin de sentier";
+  }
+}
+
+.row-8 .clue::before {
+  content: "Rigole à gamètes";
+}
+
+.row-9 .clue::before {
+  content: "Vers solidaires";
+}
+
+.row-10 .clue::before {
+  content: "Trésors de lignée";
+}
+
+.row-11 .clue::before {
+  content: "Baume à lèvres";
+}
+
+.row-15 .clue::before {
+  content: "Tètent les bouts";
+}
